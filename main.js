@@ -96,3 +96,8 @@
   dlg.addEventListener("close", function () { if (last) last.focus(); });
 })();
 
+
+/* glowing position bar under the row of watches when it scrolls sideways */
+(function(){var o=document.querySelector(".lineup");if(!o)return;var b=document.createElement("div");b.className="trail-bar";b.setAttribute("aria-hidden","true");var t=document.createElement("i");b.appendChild(t);o.insertAdjacentElement("afterend",b);
+function u(){var w=o.scrollWidth,v=o.clientWidth;if(w<=v+2){b.classList.remove("on");return}b.classList.add("on");t.style.width=(v/w*100)+"%";t.style.left=(o.scrollLeft/w*100)+"%"}
+o.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);window.addEventListener("load",u);u()})();

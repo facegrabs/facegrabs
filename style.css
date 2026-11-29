@@ -355,3 +355,5 @@ figure img[src="dc3-dark-hex.jpg"]{clip-path:circle(47.5%);background:transparen
 p.price,.mini p.price{font-size:var(--fs-small);font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 0 8px}
 .also-line{margin:var(--sp-5) 0 var(--sp-1);text-wrap:balance}
 .mini p{text-wrap:balance}
+
+@media (max-width:640px){.trail ol{flex-wrap:wrap;justify-content:center;overflow:visible;gap:0}.trail li{flex:0 0 33.333%;text-align:center}.trail a{justify-content:center;width:100%;padding:0 4px}}

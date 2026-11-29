@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XR9DSMLQTR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-XR9DSMLQTR");</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c2c047e694ac45ce80e1ac590ab43938"}'></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing results for FaceGrabs Garmin watch faces | FaceGrabs</title>
+<meta name="description" content="Memory, drawing cost, always-on and size measurements for every FaceGrabs Garmin watch face, with the method.">
+<link rel="canonical" href="https://facegrabs.com/testing.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceGrabs">
+<meta property="og:title" content="Testing results for FaceGrabs Garmin watch faces | FaceGrabs">
+<meta property="og:description" content="Memory, drawing cost, always-on and size measurements for every FaceGrabs Garmin watch face, with the method.">
+<meta property="og:url" content="https://facegrabs.com/testing.html">
+<meta property="og:image" content="https://facegrabs.com/img/brand-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Testing results for FaceGrabs Garmin watch faces | FaceGrabs">
+<meta name="twitter:description" content="Memory, drawing cost, always-on and size measurements for every FaceGrabs Garmin watch face, with the method.">
+<meta name="twitter:image" content="https://facegrabs.com/img/brand-og.jpg">
+<meta name="twitter:image:alt" content="FaceGrabs Garmin watch faces">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Testing results", "url": "https://facegrabs.com/testing.html", "isPartOf": {"@id": "https://facegrabs.com/#site"}, "inLanguage": "en"}</script>
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=53">
+<style>
+.bench{width:100%;border-collapse:collapse;font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+.bench th,.bench td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.bench th:first-child,.bench td:first-child{text-align:left;font-weight:600}
+.bench thead th{color:var(--muted);font-weight:600;font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line-strong);white-space:normal;vertical-align:bottom}
+.bench-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:16px 0 8px}
+.bench-note{color:var(--muted);font-size:var(--fs-small);max-width:var(--prose)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="img/brand-mark.png 1x, img/brand-mark@2x.png 2x"><img src="img/brand-mark-steel.png" srcset="img/brand-mark-steel.png 1x, img/brand-mark-steel@2x.png 2x" alt="" width="72" height="26"></picture>FaceGrabs</a>
+<nav class="nav" aria-label="Main"><a href="/#faces">Faces</a><a href="how-we-build.html">How we build</a><a href="beta.html">Beta Lab</a><a href="#help">Help</a></nav></div></header>
+<nav class="trail" aria-label="The faces in order"><ol><li class="f-steady"><a href="steady.html"><b>1</b>Steady</a></li><li class="f-output"><a href="output.html"><b>2</b>Output</a></li><li class="f-forged"><a href="dc3-face.html"><b>3</b>DC3</a></li><li class="f-peak"><a href="pea-k-performance.html"><b>4</b>Pea-k</a></li></ol></nav>
+<main id="main">
+<section class="page-head"><div class="wrap"><p class="crumb"><a href="/">FaceGrabs</a> / Testing results</p><h1>Testing results</h1><p class="tagline">Every face, measured the same way. The numbers, and how we got them.</p></div></section>
+<div class="wrap">
+<section class="section" style="border-top:0"><h2>Why this page exists</h2><div class="prose"><p>A watch face runs all day on a small battery and a tight memory budget. We measure each face before it ships and we think you should see what we see. If a number here is not flattering, it stays on the page until we fix it.</p><p>Measured November 28, 2026. Faces are tested on a fenix 8 47mm (AMOLED) and a fenix 7 (MIP) in Garmin's Connect IQ Simulator.</p></div></section>
+<section class="section"><h2>Memory</h2><div class="prose"><p>A Garmin watch face gets a fixed block of memory, about 127 KB on these watches. Run out and the face crashes. More free is safer. Worst case means every detail page opened and the most data loaded.</p></div><div class="bench-wrap"><table class="bench"><thead><tr><th scope="col">Face</th><th scope="col">Memory free, everyday</th><th scope="col">Memory free, worst case</th><th scope="col">Share of memory still free</th></tr></thead><tbody><tr><th scope="row">Steady 1.3.3</th><td>93.2 KB</td><td>93.2 KB</td><td>74%</td></tr><tr><th scope="row">Output 1.2.2</th><td>91.0 KB</td><td>91.0 KB</td><td>72%</td></tr><tr><th scope="row">FORGED 1.3.6</th><td>75.9 KB</td><td>75.8 KB</td><td>60%</td></tr><tr><th scope="row">Slab 1.4.0</th><td>58.9 KB</td><td>56.8 KB</td><td>45%</td></tr><tr><th scope="row">DC3 1.4.1 (beta)</th><td>24.2 KB</td><td>21.5 KB</td><td>17%</td></tr><tr><th scope="row">Pea-k 1.5.1</th><td>18.7 KB</td><td>13.3 KB</td><td>10%</td></tr></tbody></table></div><p class="bench-note">Pea-k and DC3 carry the most on screen and have the least room left. Both stay inside the limit in our heaviest test. They are the two we watch closest.</p></section>
+<section class="section"><h2>Drawing cost</h2><div class="prose"><p>Every redraw wakes the processor, and that is what costs battery while you look at the watch. Times are milliseconds in the Simulator. Use them to compare faces with each other. A real watch is slower.</p></div><div class="bench-wrap"><table class="bench"><thead><tr><th scope="col">Face</th><th scope="col">Redraws per second</th><th scope="col">One redraw</th><th scope="col">Drawing per second</th><th scope="col">Frame when the minute changes</th></tr></thead><tbody><tr><th scope="row">Steady 1.3.3</th><td>1</td><td>27.8</td><td>27.8</td><td>36 to 37</td></tr><tr><th scope="row">Output 1.2.2</th><td>1</td><td>26.4</td><td>26.4</td><td>52 to 57</td></tr><tr><th scope="row">DC3 1.4.1 (beta)</th><td>1</td><td>24.1</td><td>24.1</td><td>115 to 135</td></tr><tr><th scope="row">Slab 1.4.0</th><td>1</td><td>39.8</td><td>39.8</td><td>37 to 41</td></tr><tr><th scope="row">Pea-k 1.5.1</th><td>11</td><td>22.1</td><td>245</td><td>25 to 30</td></tr><tr><th scope="row">FORGED 1.3.6</th><td>21</td><td>15.1</td><td>320</td><td>13 to 39</td></tr></tbody></table></div><p class="bench-note">FORGED moves real hands with shadows about 21 times a second, and Pea-k animates a character about 11 times a second, so they draw far more than a face that ticks once a second. That only happens while the screen is awake. DC3 rebuilds its whole dial once a minute, which is the slow frame in the last column.</p></section>
+<section class="section"><h2>Always-on, size and background</h2><div class="prose"><p>In always-on mode an AMOLED watch wants few pixels lit, to save battery and protect the screen. Garmin's limit is 10 percent. Install size is the space the face takes on a fenix 8.</p></div><div class="bench-wrap"><table class="bench"><thead><tr><th scope="col">Face</th><th scope="col">Always-on pixels lit</th><th scope="col">Install size</th><th scope="col">Watch models</th><th scope="col">Scheduled background job</th></tr></thead><tbody><tr><th scope="row">Steady 1.3.3</th><td>3.6%</td><td>888 KB</td><td>60</td><td>Not used</td></tr><tr><th scope="row">Output 1.2.2</th><td>4.3%</td><td>261 KB</td><td>60</td><td>Not used</td></tr><tr><th scope="row">DC3 1.4.1 (beta)</th><td>3.9%</td><td>258 KB</td><td>60</td><td>Off by default. With web settings on: a check every 15 minutes</td></tr><tr><th scope="row">Pea-k 1.5.1</th><td>4.1%</td><td>333 KB</td><td>45</td><td>Every 30 minutes, only while a squad, duel or race is set</td></tr><tr><th scope="row">FORGED 1.3.6</th><td>5.1%</td><td>530 KB</td><td>60</td><td>Not used</td></tr><tr><th scope="row">Slab 1.4.0</th><td>7.6%</td><td>317 KB</td><td>41</td><td>Not used</td></tr></tbody></table></div><p class="bench-note">DC3 1.4.1 is in private beta. The public DC3 is still 1.2.0 and fits 14 models.</p></section>
+<section class="section"><h2>How we measure</h2><div class="prose"><p>Each face is built from the same source as the version in the store, then run in Garmin's Connect IQ Simulator as a fenix 8 47mm. Faces that support it are also run as a fenix 7.</p><p>Memory is the Simulator's own count, read at the home screen and again after opening every detail page with the most data loaded. Drawing time comes from a timer placed around the draw code and averaged over at least two 30 second runs. Always-on is the share of pixels inside the round screen that are not black. Install size is the file a fenix 8 receives.</p><p>All faces ran on default settings.</p></div></section>
+<section class="section"><h2>What is not measured yet</h2><div class="prose"><p>Battery life on a real watch. Nobody has measured it yet for any of these faces, so this page makes no battery claim.</p><p>Other watch models, settings other than the defaults, and the trial versions of FORGED and Slab.</p><p>Two of six FORGED runs came out slower while the test computer was busy with other work. The table uses the four clean runs.</p><p>Own one of these watches and want to help measure on the wrist? <a href="beta.html">Join the Beta Lab</a>.</p></div></section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="foot">
+<div><h2>Faces</h2><ul><li><a href="steady.html">Steady</a></li><li><a href="output.html">Output</a></li><li><a href="dc3-face.html">DC3</a></li><li><a href="pea-k-performance.html">Pea-k</a></li><li><a href="forged.html">FORGED</a></li><li><a href="slab-pro.html">Slab</a></li><li><a href="builder.html">Build your Slab</a></li><li><a href="steady.html#s-widget">Steady Widget</a></li><li><a href="output.html#s-widget">Output Readiness</a></li></ul></div>
+<div id="help"><h2>Help</h2><ul><li><a href="guides.html">All setup guides</a></li><li><a href="steady-guide.html">Steady guide</a></li><li><a href="output-guide.html">Output guide</a></li><li><a href="forged-guide.html">FORGED guide</a></li><li><a href="slab-pro-guide.html">Slab guide</a></li><li><a href="suggest.html">Suggest a feature</a></li><li><a href="report.html">Report a bug</a></li><li><a href="mailto:hello@facegrabs.com">hello@facegrabs.com</a></li></ul></div>
+<div><h2>FaceGrabs</h2><ul><li><a href="how-we-build.html">How we build</a></li><li><a href="testing.html">Testing results</a></li><li><a href="about.html">About</a></li><li><a href="beta.html">Beta Lab</a></li><li><a href="polls.html">Polls</a></li><li><a href="pea-k-performance.html#board">Message board</a></li><li><a href="in-development.html">In development</a></li><li><a href="press.html">Press</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+<div><h2>Follow</h2><ul><li><a href="https://www.youtube.com/@facegrabs">YouTube</a></li><li><a href="https://www.facebook.com/profile.php?id=61596761464536">Facebook</a></li><li><a href="https://www.instagram.com/facegrabs/">Instagram</a></li></ul></div>
+</div>
+<p class="copy">&copy; 2026 FaceGrabs. Garmin and Connect IQ are trademarks of Garmin Ltd. This site is independent.</p>
+</div></footer>
+<script src="main.js?v=2"></script>
+</body>
+</html>

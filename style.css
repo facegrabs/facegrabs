@@ -366,7 +366,7 @@ p.price,.mini p.price{font-size:var(--fs-small);font-weight:650;color:var(--ink)
 
 /* ---------- tour back link, face picker, Beta Lab block (2026-12-01) ---------- */
 .tour-prev{margin-top:var(--sp-7);margin-bottom:0;font-size:var(--fs-small)}
-.tour-prev a{color:var(--muted);font-weight:600;text-decoration:none}
+.tour-prev a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-weight:600;text-decoration:none}
 .tour-prev a:hover{color:var(--accent)}
 .tour-prev+.next{margin-top:var(--sp-3)}
 .picker{display:grid;gap:var(--sp-5);max-width:720px;margin-top:var(--sp-5)}

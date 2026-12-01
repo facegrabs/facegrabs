@@ -363,3 +363,16 @@ p.price,.mini p.price{font-size:var(--fs-small);font-weight:650;color:var(--ink)
 @media (min-width:600px){.lineup{grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px}}
 
 @media (max-width:599px){.lineup{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:14px;padding:4px 0}.lineup::-webkit-scrollbar{display:none}.lineup a{flex:0 0 44%;scroll-snap-align:start}}
+
+/* ---------- tour back link, face picker, Beta Lab block (2026-12-01) ---------- */
+.tour-prev{margin-top:var(--sp-7);margin-bottom:0;font-size:var(--fs-small)}
+.tour-prev a{color:var(--muted);font-weight:600;text-decoration:none}
+.tour-prev a:hover{color:var(--accent)}
+.tour-prev+.next{margin-top:var(--sp-3)}
+.picker{display:grid;gap:var(--sp-5);max-width:720px;margin-top:var(--sp-5)}
+.picker fieldset{margin:0;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.picker legend{padding:0 var(--sp-2);font-weight:650}
+.picker label{display:flex;gap:var(--sp-2);align-items:center;min-height:44px;cursor:pointer}
+.picker input{accent-color:var(--accent);width:18px;height:18px;flex:none}
+.picker-out{margin:0;min-height:1.65em}
+.beta-cta .prose{margin-bottom:0}

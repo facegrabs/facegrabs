@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XR9DSMLQTR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-XR9DSMLQTR");</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c2c047e694ac45ce80e1ac590ab43938"}'></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run breakdown: understand your run</title>
+<meta name="description" content="Drop a Garmin FIT file to see your run broken down: splits, heart rate drift, hills, cadence, best efforts and more, with interactive charts.">
+<link rel="canonical" href="https://facegrabs.com/run-breakdown.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceGrabs">
+<meta property="og:title" content="Run breakdown: understand your run">
+<meta property="og:description" content="Drop a Garmin FIT file to see your run broken down: splits, heart rate drift, hills, cadence, best efforts and more, with interactive charts.">
+<meta property="og:url" content="https://facegrabs.com/run-breakdown.html">
+<meta property="og:image" content="https://facegrabs.com/img/brand-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run breakdown: understand your run">
+<meta name="twitter:description" content="Drop a Garmin FIT file to see your run broken down: splits, heart rate drift, hills, cadence, best efforts and more, with interactive charts.">
+<meta name="twitter:image" content="https://facegrabs.com/img/brand-og.jpg">
+<meta name="twitter:image:alt" content="FaceGrabs Garmin watch faces">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=55">
+<style>
+.rb{--v-surface:#fcfcfb;--v-surface2:#f3f1ea;--v-ink:#16181d;--v-ink2:#52514e;--v-mute:#7a7770;--v-grid:#e6e2d8;--v-axis:#cfc9bb;
+--s1:#2a78d6;--s2:#c9501f;--s3:#13875f;--s4:#9a6a00;--s5:#c2477a;--s7:#6250d6;--sel-a:#2a78d6;--sel-b:#eb6834;
+--z1:#cfe0f5;--z2:#8fb8ea;--z3:#4f8fdc;--z4:#2a64b4;--z5:#173f78;--div-lo:#2a78d6;--div-mid:#d9d6cd;--div-hi:#d9531e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rb{--v-surface:#161a20;--v-surface2:#1d2229;--v-ink:#eceef1;--v-ink2:#c3c6cc;--v-mute:#8d939c;--v-grid:#272c34;--v-axis:#3a414b;
+--s1:#4b97ee;--s2:#e8703a;--s3:#27b585;--s4:#d9a21a;--s5:#e570a0;--s7:#9085e9;--sel-a:#4b97ee;--sel-b:#e8703a;--z1:#1d3556;--z2:#2b5a96;--z3:#3f82d4;--z4:#74aaf0;--z5:#b8d6fb;--div-lo:#4b97ee;--div-mid:#3a414b;--div-hi:#ee7f4b}}
+:root[data-theme="dark"] .rb{--v-surface:#161a20;--v-surface2:#1d2229;--v-ink:#eceef1;--v-ink2:#c3c6cc;--v-mute:#8d939c;--v-grid:#272c34;--v-axis:#3a414b;
+--s1:#4b97ee;--s2:#e8703a;--s3:#27b585;--s4:#d9a21a;--s5:#e570a0;--s7:#9085e9;--sel-a:#4b97ee;--sel-b:#e8703a;--z1:#1d3556;--z2:#2b5a96;--z3:#3f82d4;--z4:#74aaf0;--z5:#b8d6fb;--div-lo:#4b97ee;--div-mid:#3a414b;--div-hi:#ee7f4b}
+.rb{display:grid;gap:var(--sp-5);color:var(--ink)}
+.rb .drop{border:2px dashed var(--line-strong);border-radius:var(--radius);padding:var(--sp-6) var(--sp-5);text-align:center;background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s}
+.rb .drop.over{border-color:var(--accent);background:var(--v-surface2)}
+.rb .drop b{display:block;font-size:1.15rem;margin-bottom:6px}
+.rb .opts{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-5);align-items:center;font-size:.9rem;margin-top:var(--sp-4);justify-content:center}
+.rb .opts label{display:inline-flex;gap:6px;align-items:center}
+.rb input[type=number],.rb select{font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:5px 8px;min-height:34px}
+.rb input[type=number]{width:72px}
+.rb .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.rb .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.rb .tile:hover,.rb .tile:focus-visible{border-color:var(--accent);outline:none}
+.rb .tile small{display:block;color:var(--muted);font-size:.75rem}
+.rb .tile b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.rb .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4)}
+.rb .card h2{font-size:1.05rem;margin:0 0 10px}
+.rb .bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.88rem}
+.rb .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden}
+.rb .seg button{font:inherit;font-size:.85rem;padding:5px 12px;background:transparent;color:var(--ink);border:0;cursor:pointer;min-height:32px}
+.rb .seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.rb .btn.sm,.rb button.sm{font-size:.85rem;padding:5px 12px;min-height:32px}
+.rb .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--sp-4);align-items:start}
+@media (max-width:980px){.rb .stage{grid-template-columns:1fr}}
+.rb canvas{display:block;width:100%;touch-action:pan-y}
+.rb .cwrap{position:relative}
+.rb .cwrap canvas.ov{position:absolute;left:0;top:0;pointer-events:auto}
+.rb .tip{position:absolute;pointer-events:none;background:var(--v-surface);border:1px solid var(--v-axis);border-radius:8px;padding:6px 9px;font-size:.78rem;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.18);white-space:nowrap;z-index:5;color:var(--v-ink)}
+.rb .tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.rb table.cmp{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+.rb table.cmp th,.rb table.cmp td{white-space:nowrap;padding:4px 6px;text-align:right;border-bottom:1px solid var(--line)}
+.rb table.cmp th:first-child,.rb table.cmp td:first-child{text-align:left;color:var(--muted)}
+.rb .swa{color:var(--sel-a);font-weight:700}.rb .swb{color:var(--sel-b);font-weight:700}
+.rb .ins{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface);display:grid;gap:4px}
+.rb .ins .big{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.15}
+.rb .ins .lab{color:var(--muted);font-size:.85rem}
+.rb .ins p{margin:4px 0 0;font-size:.95rem}
+.rb details{font-size:.82rem;color:var(--muted)}.rb details summary{cursor:pointer}
+.rb .dyk{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.rb .dyk .ins button{justify-self:start}
+.rb .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--v-ink2)}
+.rb .legend button{display:inline-flex;gap:6px;align-items:center;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:2px 4px}
+.rb .legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.rb .legend button[aria-pressed=false]{opacity:.4}
+.rb .note{min-height:1.4em;font-weight:600;color:var(--ink)}.rb .note.err{color:#b3261e}
+.rb .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--sp-4)}
+.rb h3{font-size:.95rem;margin:0 0 8px}
+.rb .rest-table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}.rb .rest-table td,.rb .rest-table th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}.rb .rest-table td:first-child,.rb .rest-table th:first-child{text-align:left}
+.rb .flag{color:var(--s2);font-weight:600}
+.rb .step{border-left:3px solid var(--accent);padding:4px 10px;margin:6px 0;font-size:.92rem}
+.rb [hidden]{display:none!important}
+.rb .ename{background:none;border:0;border-bottom:1px dashed var(--v-mute);font:inherit;color:inherit;width:9em;padding:0}
+
+.rb button.zone{display:inline-flex;margin:2px 4px 2px 0}
+
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1648386177066470');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1648386177066470&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="img/brand-mark.png 1x, img/brand-mark@2x.png 2x"><img src="img/brand-mark-steel.png" srcset="img/brand-mark-steel.png 1x, img/brand-mark-steel@2x.png 2x" alt="" width="72" height="26"></picture>FaceGrabs</a>
+<nav class="nav" aria-label="Main"><a href="/#faces">Faces</a><a href="how-we-build.html">How we build</a><a href="beta.html">Beta Lab</a><a href="#help">Help</a></nav></div></header>
+<nav class="trail" aria-label="The faces in order"><ol><li class="f-steady"><a href="steady.html"><b>1</b>Steady</a></li><li class="f-output"><a href="output.html"><b>2</b>Output</a></li><li class="f-forged"><a href="forged.html"><b>3</b>FORGED</a></li><li class="f-slab"><a href="slab-pro.html"><b>4</b>Slab</a></li><li class="f-forged"><a href="dc3-face.html"><b>5</b>DC3</a></li><li class="f-peak"><a href="pea-k-performance.html"><b>6</b>Pea-k</a></li></ol></nav>
+<main id="main">
+<section class="page-head"><div class="wrap">
+<h1>Run breakdown</h1><p class="tagline">Drop in a Garmin file and see what your run was really doing.</p></div></section>
+<div class="wrap"><section class="section" style="border-top:0">
+<div class="rb" id="rb">
+<div>
+<div class="drop" id="rb-drop" tabindex="0" role="button" aria-label="Choose FIT files or drop them here"><b>Drop one or more .fit files here</b><span class="small">or click to choose. The analysis runs in your browser. In Garmin Connect: open the activity, gear menu, Export Original, then unzip it. Load two to five files from the same session to compare watches and sensors, or a past run to compare against.</span><input id="rb-file" type="file" accept=".fit,.FIT" multiple hidden></div>
+<div class="opts">
+<label>Units <select id="rb-unit"><option value="1000">km</option><option value="1609.344">miles</option></select></label>
+<label><input type="checkbox" id="rb-wx" checked> Look up the weather (sends the start area, rounded to about 1 km, and the date to Open-Meteo)</label>
+<label>Weight <input id="rb-w" type="number" value="75" min="30" max="200"> kg</label>
+<label>Age <input id="rb-age" type="number" value="35" min="12" max="95"></label>
+<label>Sex <select id="rb-sex"><option value="m">male</option><option value="f">female</option></select></label>
+</div>
+<p class="note" id="rb-note" role="status" aria-live="polite"></p>
+</div>
+<div id="rb-app" hidden>
+<div class="tiles" id="rb-tiles"></div>
+<div class="card" id="rb-dyk-card" hidden><h2>Did you know?</h2><div class="dyk" id="rb-dyk"></div></div>
+<div class="card"><div class="bar" id="rb-ctl">
+<span class="seg" id="c-x" role="group" aria-label="X axis"><button data-v="d" aria-pressed="true">Distance</button><button data-v="t" aria-pressed="false">Time</button></span>
+<span class="seg" id="c-pm" role="group" aria-label="Pace type"><button data-v="pace" aria-pressed="true">Pace</button><button data-v="gap" aria-pressed="false">Grade adjusted</button><button data-v="heat" aria-pressed="false">Heat adjusted</button></span>
+<label>Smoothing <input id="c-sm" type="range" min="0" max="30" value="6"> <span id="c-smv">6 s</span></label>
+<label>Max HR <input id="c-max" type="number" min="120" max="230"></label>
+<label>Lane 4 <select id="c-l4"></select></label>
+<label>Overlay <select id="c-ov"></select></label>
+<label>Colour route by <select id="c-route"></select></label>
+</div></div>
+<div class="stage">
+<div style="display:grid;gap:var(--sp-4)">
+<div class="card"><div class="bar" style="justify-content:space-between;margin-bottom:8px"><span class="legend" id="rb-leg"></span><span class="bar"><span class="seg" id="c-tg"><button data-v="A" aria-pressed="true"><span class="swa">Select A</span></button><button data-v="B" aria-pressed="false"><span class="swb">Select B</span></button></span><button class="btn sm" id="c-zoom">Zoom to selection</button><button class="btn sm" id="c-reset">Reset</button><button class="btn sm" id="c-export">Save image</button></span></div>
+<div class="cwrap" id="cw-main"><canvas id="cv-main"></canvas><canvas class="ov" id="ov-main"></canvas><div class="tip" id="tip" hidden></div></div>
+<p class="small" style="margin:6px 0 0">Drag across the chart to select a stretch. Click a line to ask what it means. Double-click to reset the zoom.</p></div>
+<div class="grid2"><div class="card"><h3>Splits: bar height is speed, colour is heart rate</h3><div class="cwrap"><canvas id="cv-split"></canvas><div class="tip" id="tip2" hidden></div></div><div class="legend" id="sp-leg" style="margin-top:4px"></div></div>
+<div class="card"><h3>Compare two measures</h3><div class="bar" style="margin-bottom:6px"><label>X <select id="sc-x"></select></label><label>Y <select id="sc-y"></select></label></div><canvas id="cv-sc"></canvas><div class="legend" id="sc-leg" style="margin-top:4px"></div></div></div>
+</div>
+<div style="display:grid;gap:var(--sp-4)">
+<div class="card"><h3>Route</h3><div class="cwrap"><canvas id="cv-map"></canvas><canvas class="ov" id="ov-map"></canvas></div><div class="legend" id="map-leg" style="margin-top:6px"></div></div>
+<div class="card"><h3>Selection</h3><div id="rb-sel"><p class="small">Drag on the chart to pick a stretch (A), then pick another (B) to compare them.</p></div></div>
+<div class="card" id="rb-mean" hidden><h3>What does this mean?</h3><div id="rb-mean-t"></div></div>
+</div></div>
+<div class="card" id="rb-inv-card" hidden><h2>Something to look into</h2><div id="rb-inv"></div></div>
+<div class="card" id="rb-dev-card" hidden><h2>Comparing devices</h2><div id="rb-dev"></div></div>
+<div class="card"><h2>What happened in this run</h2><div id="rb-find" style="display:grid;gap:10px"></div><div style="margin-top:12px"><button class="btn sm" id="rb-ai">Explain more</button> <span class="small" id="rb-ai-s"></span><p id="rb-ai-t" style="margin:8px 0 0"></p></div></div>
+</div>
+<div id="rb-str" hidden>
+<div class="tiles" id="rs-tiles"></div>
+<div class="card" id="rs-dyk-card" hidden><h2>Did you know?</h2><div class="dyk" id="rs-dyk"></div></div>
+<div class="card"><div class="bar" style="margin-bottom:8px"><label>Working floor <input id="rs-floor" type="number" min="60" max="220"> bpm</label><label>Max HR <input id="rs-max" type="number" min="120" max="230"></label><span class="small" id="rs-help">Efforts are found from heart rate alone. Click an effort name to rename it, or merge two efforts that are really one.</span></div><div class="cwrap"><canvas id="cv-str"></canvas><canvas class="ov" id="ov-str"></canvas><div class="tip" id="tip3" hidden></div></div></div>
+<div class="card"><h2>Rests</h2><div style="overflow-x:auto"><table class="rest-table" id="rs-tbl"></table></div></div>
+<div class="card"><h2>What happened in this session</h2><div id="rs-find" style="display:grid;gap:10px"></div></div>
+<div class="card" id="rs-cmp" hidden><h2>Against your other session</h2><div id="rs-cmp-t"></div></div>
+</div>
+</div>
+</section></div>
+</main>
+<script src="fit.js?v=1"></script><script src="run-analysis.js?v=1"></script><script src="run-strength.js?v=1"></script><script src="run-insight.js?v=1"></script><script src="run-breakdown.js?v=1"></script>
+
+
+<footer class="site-footer"><div class="wrap"><div class="foot">
+<div><h2>Faces</h2><ul><li><a href="steady.html">Steady</a></li><li><a href="output.html">Output</a></li><li><a href="dc3-face.html">DC3</a></li><li><a href="pea-k-performance.html">Pea-k</a></li><li><a href="forged.html">FORGED</a></li><li><a href="slab-pro.html">Slab</a></li><li><a href="builder.html">Build your Slab</a></li><li><a href="steady.html#s-widget">Steady Widget</a></li><li><a href="output.html#s-widget">Output Readiness</a></li></ul></div>
+<div id="help"><h2>Help</h2><ul><li><a href="guides.html">All setup guides</a></li><li><a href="steady-guide.html">Steady guide</a></li><li><a href="output-guide.html">Output guide</a></li><li><a href="forged-guide.html">FORGED guide</a></li><li><a href="slab-pro-guide.html">Slab guide</a></li><li><a href="suggest.html">Suggest a feature</a></li><li><a href="report.html">Report a bug</a></li><li><a href="mailto:hello@facegrabs.com">hello@facegrabs.com</a></li></ul></div>
+<div><h2>FaceGrabs</h2><ul><li><a href="how-we-build.html">How we build</a></li><li><a href="testing.html">Testing results</a></li><li><a href="about.html">About</a></li><li><a href="beta.html">Beta Lab</a></li><li><a href="polls.html">Polls</a></li><li><a href="pea-k-performance.html#board">Message board</a></li><li><a href="in-development.html">In development</a></li><li><a href="press.html">Press</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+<div><h2>Follow</h2><ul><li><a href="https://www.youtube.com/@facegrabs">YouTube</a></li><li><a href="https://www.facebook.com/profile.php?id=61596761464536">Facebook</a></li><li><a href="https://www.instagram.com/facegrabs/">Instagram</a></li></ul></div>
+</div>
+<p class="copy">&copy; 2026 FaceGrabs. Garmin and Connect IQ are trademarks of Garmin Ltd. This site is independent.</p>
+</div></footer>
+<script src="main.js?v=3"></script>
+</body>
+</html>

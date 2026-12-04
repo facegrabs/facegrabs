@@ -101,3 +101,11 @@
 (function(){var o=document.querySelector(".lineup");if(!o)return;var b=document.createElement("div");b.className="trail-bar";b.setAttribute("aria-hidden","true");var t=document.createElement("i");b.appendChild(t);o.insertAdjacentElement("afterend",b);
 function u(){var w=o.scrollWidth,v=o.clientWidth;if(w<=v+2){b.classList.remove("on");return}b.classList.add("on");t.style.width=(v/w*100)+"%";t.style.left=(o.scrollLeft/w*100)+"%"}
 o.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);window.addEventListener("load",u);u()})();
+
+/* FaceGrabs: close the Get started menu on outside tap or Escape. */
+(function () {
+  var d = document.querySelector(".gs");
+  if (!d) return;
+  document.addEventListener("click", function (e) { if (!d.contains(e.target)) d.removeAttribute("open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.open) { d.removeAttribute("open"); d.querySelector("summary").focus(); } });
+})();

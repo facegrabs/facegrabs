@@ -26,12 +26,12 @@
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css?v=55">
 <style>
-.rb{--v-surface:#fcfcfb;--v-surface2:#f3f1ea;--v-ink:#16181d;--v-ink2:#52514e;--v-mute:#7a7770;--v-grid:#e6e2d8;--v-axis:#cfc9bb;
+.rb{--rp-g:#2e9e5b;--rp-y:#e2b01c;--rp-r:#d9462f;--rp-b:#8fa3b5;--v-surface:#fcfcfb;--v-surface2:#f3f1ea;--v-ink:#16181d;--v-ink2:#52514e;--v-mute:#7a7770;--v-grid:#e6e2d8;--v-axis:#cfc9bb;
 --s1:#2a78d6;--s2:#c9501f;--s3:#13875f;--s4:#9a6a00;--s5:#c2477a;--s7:#6250d6;--sel-a:#2a78d6;--sel-b:#eb6834;
 --z1:#cfe0f5;--z2:#8fb8ea;--z3:#4f8fdc;--z4:#2a64b4;--z5:#173f78;--div-lo:#2a78d6;--div-mid:#d9d6cd;--div-hi:#d9531e}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rb{--v-surface:#161a20;--v-surface2:#1d2229;--v-ink:#eceef1;--v-ink2:#c3c6cc;--v-mute:#8d939c;--v-grid:#272c34;--v-axis:#3a414b;
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rb{--rp-g:#34b873;--rp-y:#e8bd3a;--rp-r:#ef5d46;--rp-b:#7d92a6;--v-surface:#161a20;--v-surface2:#1d2229;--v-ink:#eceef1;--v-ink2:#c3c6cc;--v-mute:#8d939c;--v-grid:#272c34;--v-axis:#3a414b;
 --s1:#4b97ee;--s2:#e8703a;--s3:#27b585;--s4:#d9a21a;--s5:#e570a0;--s7:#9085e9;--sel-a:#4b97ee;--sel-b:#e8703a;--z1:#1d3556;--z2:#2b5a96;--z3:#3f82d4;--z4:#74aaf0;--z5:#b8d6fb;--div-lo:#4b97ee;--div-mid:#3a414b;--div-hi:#ee7f4b}}
-:root[data-theme="dark"] .rb{--v-surface:#161a20;--v-surface2:#1d2229;--v-ink:#eceef1;--v-ink2:#c3c6cc;--v-mute:#8d939c;--v-grid:#272c34;--v-axis:#3a414b;
+:root[data-theme="dark"] .rb{--rp-g:#34b873;--rp-y:#e8bd3a;--rp-r:#ef5d46;--rp-b:#7d92a6;--v-surface:#161a20;--v-surface2:#1d2229;--v-ink:#eceef1;--v-ink2:#c3c6cc;--v-mute:#8d939c;--v-grid:#272c34;--v-axis:#3a414b;
 --s1:#4b97ee;--s2:#e8703a;--s3:#27b585;--s4:#d9a21a;--s5:#e570a0;--s7:#9085e9;--sel-a:#4b97ee;--sel-b:#e8703a;--z1:#1d3556;--z2:#2b5a96;--z3:#3f82d4;--z4:#74aaf0;--z5:#b8d6fb;--div-lo:#4b97ee;--div-mid:#3a414b;--div-hi:#ee7f4b}
 .rb{display:grid;gap:var(--sp-5);color:var(--ink)}
 .rb .drop{border:2px dashed var(--line-strong);border-radius:var(--radius);padding:var(--sp-6) var(--sp-5);text-align:center;background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s}
@@ -86,24 +86,34 @@
 
 .rb button.zone{display:inline-flex;margin:2px 4px 2px 0}
 
+.rb #rb-report h2{margin:0}.rb .rp-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
+.rb .rp-strip{display:flex;height:22px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--v-surface2)}
+.rb .rp-strip i{flex:1 1 0;min-width:0}
+.rb .rp-strip i.g{background:var(--rp-g)}.rb .rp-strip i.y{background:var(--rp-y)}.rb .rp-strip i.r{background:var(--rp-r)}.rb .rp-strip i.b{background:var(--rp-b)}
+.rb .rp-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;margin:6px 0 12px;color:var(--v-ink2)}
+.rb .rp-key span{display:inline-flex;gap:6px;align-items:center}.rb .rp-key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.rb .rp-key i.g{background:var(--rp-g)}.rb .rp-key i.y{background:var(--rp-y)}.rb .rp-key i.r{background:var(--rp-r)}.rb .rp-key i.b{background:var(--rp-b)}
+.rb .rp-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.rb .rp-parts section{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.rb .rp-parts h3{font-size:.78rem;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.rb .rp-parts p{margin:0 0 6px;font-size:.92rem;overflow-wrap:anywhere}.rb .rp-parts p:last-child{margin-bottom:0}
+.rb .rp-recent{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}.rb .rp-recent span{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--v-ink2)}
+.rb .rp-bal{margin:12px 0 0;font-size:.92rem}
+.rb .rp-feel{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px;font-size:.9rem}
+.rb .rp-feel button{font:inherit;min-width:44px;min-height:40px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer}
+.rb .rp-feel button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.rb .rp-mem{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.rb .rp-mem button{background:none;border:0;font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer;color:var(--accent);padding:6px 0}
+.rb>*{min-width:0}
+.rb .rp-key{min-width:0}
+.rb .rp-rng{margin:6px 0 10px;color:var(--v-mute)}.rb .rp-rng.generic{font-style:italic}
+.rb #rb-opt-note{flex-basis:100%;text-align:center;color:var(--v-mute)}
+.rb .grid2{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.rb .dyk{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+@media (max-width:980px){.rb .stage{grid-template-columns:minmax(0,1fr)}}
+.rb .stage>*{min-width:0}
+
 </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1648386177066470');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1648386177066470&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -120,12 +130,15 @@ src="https://www.facebook.com/tr?id=1648386177066470&ev=PageView&noscript=1"
 <div class="opts">
 <label>Units <select id="rb-unit"><option value="1000">km</option><option value="1609.344">miles</option></select></label>
 <label><input type="checkbox" id="rb-wx" checked> Look up the weather (sends the start area, rounded to about 1 km, and the date to Open-Meteo)</label>
-<label>Weight <input id="rb-w" type="number" value="75" min="30" max="200"> kg</label>
-<label>Age <input id="rb-age" type="number" value="35" min="12" max="95"></label>
-<label>Sex <select id="rb-sex"><option value="m">male</option><option value="f">female</option></select></label>
+<label>Weight <input id="rb-w" type="number" min="30" max="200" placeholder="optional"> kg</label>
+<label>Age <input id="rb-age" type="number" min="12" max="95" placeholder="optional"></label>
+<label>Sex <select id="rb-sex"><option value="">not set</option><option value="m">male</option><option value="f">female</option></select></label>
+<label>Your heart rate range <input id="rb-lo" type="number" min="60" max="220" placeholder="low"> to <input id="rb-hi" type="number" min="60" max="230" placeholder="high"> bpm</label>
+<span class="small" id="rb-opt-note">Weight, age and sex are only used for calorie estimates, and only once you fill them in. Your range is remembered in this browser.</span>
 </div>
 <p class="note" id="rb-note" role="status" aria-live="polite"></p>
 </div>
+<div class="card" id="rb-report" hidden aria-live="polite"></div>
 <div id="rb-app" hidden>
 <div class="tiles" id="rb-tiles"></div>
 <div class="card" id="rb-dyk-card" hidden><h2>Did you know?</h2><div class="dyk" id="rb-dyk"></div></div>
@@ -166,7 +179,7 @@ src="https://www.facebook.com/tr?id=1648386177066470&ev=PageView&noscript=1"
 </div>
 </section></div>
 </main>
-<script src="fit.js?v=1"></script><script src="run-analysis.js?v=1"></script><script src="run-strength.js?v=1"></script><script src="run-insight.js?v=1"></script><script src="run-breakdown.js?v=1"></script>
+<script src="fit.js?v=2"></script><script src="run-analysis.js?v=2"></script><script src="run-strength.js?v=1"></script><script src="run-insight.js?v=1"></script><script src="run-report.js?v=1"></script><script src="run-breakdown.js?v=2"></script>
 
 
 <footer class="site-footer"><div class="wrap"><div class="foot">

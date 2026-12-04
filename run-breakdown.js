@@ -1,7 +1,7 @@
 /* FaceGrabs run breakdown page. Everything is computed in the browser from the FIT file(s) you drop in. Canvas charts, brush selection, synced hover. */
 (function () {
   "use strict";
-  var R = window.FGRun, I = R.insight, S = R.strength, $ = function (id) { return document.getElementById(id); };
+  var R = window.FGRun, I = R.insight, S = R.strength, RP = R.report, $ = function (id) { return document.getElementById(id); };
   var host = location.hostname, API = (host === "localhost" || host === "127.0.0.1") ? location.origin : "https://fg-banter.facegrabs-dev.workers.dev";
   var DPR = Math.min(2, window.devicePixelRatio || 1);
   var st = { files: [], unit: 1000, x: "d", pm: "pace", sm: 6, maxHr: 0, lanes: [], route: "pace", tgt: "A", A: null, B: null, view: null, hover: -1, wx: true, weather: null, pen: 0, hidden: {}, mode: "run", prof: Object.assign({}, I.PROF), scat: ["pace", "hr"], offsets: {} };
@@ -59,6 +59,41 @@
   function div(t) { t = Math.max(-1, Math.min(1, t)); return t < 0 ? mix(V("--div-mid"), V("--div-lo"), -t) : mix(V("--div-mid"), V("--div-hi"), t); }
   var devCols = ["--s1", "--s2", "--s3", "--s5", "--s7"];
 
+  // ---------- your report + report memory ----------
+  var mem = RP.memory(function () { return window.localStorage; }), repKey = null, repCtx = null, nowFeel = null;
+  function dstr(t) { try { return new Date(t * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric" }); } catch (e) { return ""; } }
+  function pLines(a) { return a.map(function (l) { return "<p>" + esc(l) + "</p>"; }).join(""); }
+  function renderReport() {
+    var box = $("rb-report"), P = st.files[0]; if (!P) { box.hidden = true; return; }
+    try {
+      var F, hist = mem.all();
+      if (st.mode === "run") F = RP.factsRun(P.run, C, { age: st.prof.age, rangeBpm: rangeBpm() });
+      else { var a = sg.a; if (!a) { box.hidden = true; return; } F = RP.factsStrength(P.g, a, { age: st.prof.age, rangeBpm: rangeBpm(), sport: P.sdec && P.sdec.sport, subSport: P.sdec && P.sdec.subSport }); RP.addPartTrust(F, P.parts); }
+      var rep = RP.build(F, hist, {}); repKey = F.key; repCtx = { key: F.key, type: F.type, start: F.start, prev: (hist.filter(function (e) { return e.type === F.type && e.key !== F.key && e.start < F.start; }).sort(function (x, y) { return y.start - x.start; })[0] || {}).dyk || [] };
+      var saved = true; if (!st.noSave) saved = mem.upsert(rep.entry); nowFeel = rep.entry.feel;
+      var strip = rep.strip, m = strip ? strip.mins : null, h = "<div class='rp-head'><h2>Your report</h2><span class='small'>" + esc(F.typeName) + ", " + dstr(F.start) + ", " + Math.round(F.durSec / 60) + " min</span></div>";
+      if (strip) {
+        h += "<div class='rp-strip' role='img' aria-label='Heart rate through the session: " + m.g + " minutes in range, " + m.y + " just over, " + m.r + " over, " + m.b + " below'>" + strip.buckets.map(function (b) { return "<i class='" + (b || "") + "'></i>"; }).join("") + "</div>";
+        h += "<div class='rp-key'><span><i class='g'></i>In " + (rep.generic ? "generic " : "") + "range " + m.g + " min</span><span><i class='y'></i>Within 10% over " + m.y + " min</span><span><i class='r'></i>Over " + m.r + " min</span><span><i class='b'></i>Below range " + m.b + " min</span></div>";
+        h += "<p class='small rp-rng" + (rep.generic ? " generic" : "") + "'>" + esc(rep.rangeNote) + "</p>";
+      }
+      h += "<div class='rp-parts'><section><h3>TRENDING</h3>" + pLines(rep.trend) + (rep.recent.length ? "<div class='rp-recent' aria-label='Your last sessions'>" + rep.recent.map(function (r) { return "<span>" + dstr(r.start) + (r.avgHr ? " HR " + r.avgHr : "") + "</span>"; }).join("") + "</div>" : "") + "</section>"
+        + "<section><h3>LOST GROUND</h3>" + pLines(rep.lost) + "</section><section><h3>THE FIX</h3>" + pLines(rep.fix) + "</section><section><h3>EXPECT</h3>" + pLines(rep.expect) + "</section></div>";
+      if (rep.balance) h += "<p class='rp-bal'>" + esc(rep.balance) + "</p>";
+      h += "<div class='rp-feel' role='group' aria-label='How do you feel'><span>How do you feel after this one?</span>" + [1, 2, 3, 4, 5].map(function (v) { return "<button data-v='" + v + "' aria-pressed='" + (nowFeel === v) + "' title='" + ["rough", "tired", "okay", "good", "great"][v - 1] + "'>" + v + "</button>"; }).join("") + "<span class='small' id='rp-feel-s'>" + (nowFeel ? "Saved with this session." : "1 is rough, 5 is great. One tap.") + "</span></div>";
+      h += "<p class='small rp-mem'><span id='rp-mem-t'>" + esc(memNote(saved)) + "</span><button id='rp-clear' type='button'>Clear my history</button></p>";
+      box.innerHTML = h; box.hidden = false;
+      Array.prototype.forEach.call(box.querySelectorAll(".rp-feel button"), function (b) { b.onclick = function () { var v = +b.dataset.v; nowFeel = v; var ok = st.noSave ? false : mem.setFeel(repKey, v); Array.prototype.forEach.call(box.querySelectorAll(".rp-feel button"), function (x) { x.setAttribute("aria-pressed", +x.dataset.v === v ? "true" : "false"); }); $("rp-feel-s").textContent = ok && mem.usable() ? "Saved with this session." : "Noted for now. This browser is not keeping history."; }; });
+      $("rp-clear").onclick = function () { mem.clear(); st.noSave = true; renderReport(); $("rp-mem-t").textContent = "History cleared. This report is no longer being saved."; };
+    } catch (e) { box.hidden = true; if (window.console) console.warn("report", e); }
+  }
+  function memNote(saved) { var n = mem.count(); return mem.usable() && saved !== false ? "History is saved in this browser on this computer. " + n + " session" + (n === 1 ? "" : "s") + " saved." + (st.noSave ? " This one is not being saved." : "") : "This browser is not letting the page keep history (private window or blocked storage). Your report still works."; }
+
+  function readProf() { return { w: +$("rb-w").value || null, age: +$("rb-age").value || null, sex: $("rb-sex").value || null, hrRest: 60 }; }
+  var RKEY = "fg-run-range-v1";
+  function rangeBpm() { var lo = +$("rb-lo").value, hi = +$("rb-hi").value; return lo > 0 && hi > lo ? { lo: lo, hi: hi } : null; }
+  function loadRange() { try { var j = JSON.parse(window.localStorage.getItem(RKEY) || "null"); if (j && j.hi > j.lo) { $("rb-lo").value = j.lo; $("rb-hi").value = j.hi; } } catch (e) { } }
+  function saveRange() { try { var r = rangeBpm(); if (r) window.localStorage.setItem(RKEY, JSON.stringify(r)); else window.localStorage.removeItem(RKEY); } catch (e) { } }
   // ---------- loading ----------
   function classify(dec, name) {
     var isStr = dec.session && (dec.session.subSport === 20 || dec.session.sport === 10) || dec.sets.length > 0;
@@ -71,14 +106,14 @@
     list.forEach(function (f) {
       try { var dec = R.decodeFit(f.buf), kind = classify(dec, f.name), e = { name: f.name, dec: dec, kind: kind };
         if (kind === "run") { try { e.run = R.prepare(dec); e.run.id = "r" + (++uid); } catch (x) { if (dec.records.some(function (r) { return r.hr > 0; })) { e.kind = "strength"; } else throw x; } }
-        if (e.kind === "strength") { e.g = S.grid(dec); e.seg = S.segment(e.g); S.labelSets(dec, e.g, e.seg.efforts); }
+        if (e.kind === "strength") { var sdec = RP.segmentDec(dec, -1); e.sdec = sdec; e.g = S.grid(sdec); e.seg = S.segment(e.g); S.labelSets(sdec, e.g, e.seg.efforts); var age0 = +$("rb-age").value || 35; e.parts = []; for (var pk = 0; pk < (dec.sessions || []).length - 1; pk++) { try { e.parts.push(RP.segmentTrust(dec, pk, age0)); } catch (x2) { } } }
         out.push(e);
       } catch (x) { say(f.name + ": " + (x.message || "could not read this file"), true); }
     });
     if (!out.length) return;
     st.files = out; var p = out[0]; st.mode = p.kind; $("rb-app").hidden = p.kind !== "run"; $("rb-str").hidden = p.kind !== "strength";
     say("");
-    if (p.kind === "run") startRun(); else startStrength();
+    st.noSave = false; if (p.kind === "run") startRun(); else startStrength();
   }
   function readFiles(files) {
     var list = Array.prototype.slice.call(files).filter(function (f) { return /\.fit$/i.test(f.name); }).slice(0, 5);
@@ -93,7 +128,7 @@
     P.role = { primary: true }; st.devs = []; st.cmp = null;
     runs.slice(1).forEach(function (f) { if (I.sameSession(run, f.run)) { var off = I.bestOffset(run, f.run); st.offsets[f.run.id] = off; f.role = { dev: true, off: off, ci: st.devs.length + 1 }; st.devs.push(f); } else if (!st.cmp) { f.role = { cmp: true, off: 0 }; st.cmp = f; } });
     P.role.ci = 0; st.unit = parseFloat($("rb-unit").value); st.maxHr = st.maxHr || R.guessMaxHr(run); $("c-max").value = st.maxHr;
-    st.prof = { w: +$("rb-w").value || 75, age: +$("rb-age").value || 35, sex: $("rb-sex").value, hrRest: 60 };
+    st.prof = readProf();
     st.weather = null; st.pen = 0; st.A = st.B = null; st.view = null; st.x = st.devs.length ? "t" : "d"; setSeg("c-x", st.x); st.pm = "pace"; setSeg("c-pm", "pace");
     st.hidden = {}; st.lanes = defaultLanes(run); fillSelects(run); compute(); renderAll();
     if (st.wx && run.has.gps) fetchWeather(run);
@@ -115,7 +150,7 @@
     inv = null; try { inv = I.investigate(C); } catch (e) { inv = []; }
     agr = {}; st.devs.forEach(function (f) { agr[f.run.id] = I.agree(run, f.run, st.offsets[f.run.id] || 0); });
   }
-  function renderAll() { renderTiles(); renderDyk(); renderFind(); renderInv(); renderDev(); renderSel(); drawAll(); }
+  function renderAll() { renderReport(); renderTiles(); renderDyk(); renderFind(); renderInv(); renderDev(); renderSel(); drawAll(); }
   function drawAll() { drawMain(); drawMap(); drawSplits(); drawScatter(); }
 
   function renderTiles() {
@@ -131,8 +166,12 @@
   function methodHtml(im) { return im ? "<details><summary>How we worked this out</summary>" + esc(im.method) + "</details>" : ""; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function renderDyk() {
-    var o = st.cC && st.cC.run ? st.cC : null, d = I.discover(C, o, 3); $("rb-dyk-card").hidden = !d.length;
-    $("rb-dyk").innerHTML = d.map(function (r, i) { return "<div class='ins'>" + impactHtml(r.impact) + "<p>" + esc(r.text) + "</p><button class='btn sm primary' data-i='" + i + "'>Show me</button>" + methodHtml(r.impact) + "</div>"; }).join("");
+    var o = st.cC && st.cC.run ? st.cC : null, all = I.discover(C, o, 8), seen = {}, d = [], prev = repCtx && repCtx.prev || [];
+    all.forEach(function (r) { var k = r.impact && r.impact.big ? r.impact.big : r.id; if (!seen[k]) { seen[k] = 1; r.again = prev.indexOf(r.id) >= 0; d.push(r); } });      // one card per number
+    d = d.filter(function (r) { return !r.again; }).concat(d.filter(function (r) { return r.again; })).slice(0, 3);                                                  // new first, repeats last
+    if (repCtx) { try { mem.setDyk(repCtx.key, d.map(function (r) { return r.id; })); } catch (e) { } }
+    $("rb-dyk-card").hidden = !d.length;
+    $("rb-dyk").innerHTML = d.map(function (r, i) { return "<div class='ins'>" + (r.again ? "<div class='lab'>Again, same as last time</div>" : "") + impactHtml(r.impact) + "<p>" + esc(r.text) + "</p><button class='btn sm primary' data-i='" + i + "'>Show me</button>" + methodHtml(r.impact) + "</div>"; }).join("");
     Array.prototype.forEach.call($("rb-dyk").querySelectorAll("button"), function (b) { b.onclick = function () { applyView(d[+b.dataset.i].view); $("cw-main").scrollIntoView({ behavior: "smooth", block: "center" }); }; });
   }
   function applyView(v) {
@@ -390,6 +429,7 @@
     Array.prototype.forEach.call($("rs-tbl").querySelectorAll(".mg"), function (b) { b.onclick = function () { S.merge(P.seg.efforts, +b.dataset.k); renderStrength(); }; });
     if (oa) { $("rs-cmp").hidden = false; var rowc = function (n, x, y, f) { return "<tr><td>" + n + "</td><td>" + f(x) + "</td><td>" + f(y) + "</td></tr>"; }; $("rs-cmp-t").innerHTML = "<table class='cmp'><tr><th></th><th>This session</th><th>Other session</th></tr>" + rowc("Efforts", a.nEfforts, oa.nEfforts, function (v) { return v; }) + rowc("Average rest", a.avgRest, oa.avgRest, I.fmtT) + rowc("Rest growth", a.restGrowth, oa.restGrowth, function (v) { return Math.round(v) + "%"; }) + rowc("Density", a.density, oa.density, function (v) { return Math.round(v * 100) + "%"; }) + rowc("Typical peak HR", a.medPeak, oa.medPeak, Math.round) + "</table>"; } else $("rs-cmp").hidden = true;
     drawStrength();
+    renderReport();
   }
   function drawStrength() {
     var P = st.files[0], a = sg.a, cv = $("cv-str"), w = cv.parentNode.clientWidth || 800, h = 300, g = setup(cv, w, h); setup($("ov-str"), w, h); var hs = a.hs, n = hs.length, L = 46, Rr = 10, T = 14, B = 34, mn = Infinity, mx = -Infinity; for (var i = 0; i < n; i++) { mn = Math.min(mn, hs[i]); mx = Math.max(mx, hs[i]); } mn = Math.floor(mn / 10) * 10 - 5; mx = Math.ceil(mx / 10) * 10 + 5;
@@ -413,7 +453,8 @@
     drop.addEventListener("drop", function (e) { readFiles(e.dataTransfer.files); });
     $("rb-wx").onchange = function () { st.wx = this.checked; };
     $("rb-unit").onchange = function () { st.unit = parseFloat(this.value); if (st.files.length && st.mode === "run") { cache = {}; st.A = st.B = null; compute(); renderAll(); } };
-    ["rb-w", "rb-age", "rb-sex"].forEach(function (id) { $(id).onchange = function () { st.prof = { w: +$("rb-w").value || 75, age: +$("rb-age").value || 35, sex: $("rb-sex").value, hrRest: 60 }; if (st.files.length) { if (st.mode === "run") { compute(); renderAll(); } else renderStrength(); } }; });
+    ["rb-lo", "rb-hi"].forEach(function (id) { $(id).onchange = function () { saveRange(); if (st.files.length) renderReport(); }; }); loadRange();
+    ["rb-w", "rb-age", "rb-sex"].forEach(function (id) { $(id).onchange = function () { st.prof = readProf(); if (st.files.length) { if (st.mode === "run") { compute(); renderAll(); } else renderStrength(); } }; });
     function seg(id, fn) { $(id).onclick = function (e) { var b = e.target.closest("button"); if (!b) return; setSeg(id, b.dataset.v); fn(b.dataset.v); }; }
     seg("c-x", function (v) { st.x = v; st.view = null; drawAll(); }); seg("c-pm", function (v) { st.pm = v; if (v === "heat" && !st.weather) say("Heat adjustment needs the weather lookup. Turn it on above and load the file again.", true); drawAll(); }); seg("c-tg", function (v) { st.tgt = v; });
     $("c-sm").oninput = function () { st.sm = +this.value; $("c-smv").textContent = st.sm + " s"; drawMain(); drawMap(); drawScatter(); };

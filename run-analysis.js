@@ -15,8 +15,8 @@
     var raw = dec.records.filter(function (r) { return r.t != null; }), recs = [];
     for (var i = 0; i < raw.length; i++) { if (recs.length && raw[i].t === recs[recs.length - 1].t) recs[recs.length - 1] = raw[i]; else recs.push(raw[i]); }
     if (recs.length < 30) throw new Error("That file has too few data points to break down.");
-    var has = { hr: false, cad: false, gps: false, alt: false, dist: false, vo: false, gct: false, resp: false, vr: false, sl: false };
-    recs.forEach(function (r) { if (r.hr) has.hr = true; if (r.cad) has.cad = true; if (r.lat != null && r.lon != null) has.gps = true; if (r.alt != null) has.alt = true; if (r.dist != null) has.dist = true; if (r.vo != null) has.vo = true; if (r.resp != null) has.resp = true; if (r.gct != null) has.gct = true; if (r.vr != null) has.vr = true; if (r.sl != null) has.sl = true; });
+    var has = { hr: false, cad: false, gps: false, alt: false, dist: false, vo: false, gct: false, resp: false, vr: false, sl: false, bal: false };
+    recs.forEach(function (r) { if (r.hr) has.hr = true; if (r.cad) has.cad = true; if (r.lat != null && r.lon != null) has.gps = true; if (r.alt != null) has.alt = true; if (r.dist != null) has.dist = true; if (r.vo != null) has.vo = true; if (r.resp != null) has.resp = true; if (r.gct != null) has.gct = true; if (r.vr != null) has.vr = true; if (r.sl != null) has.sl = true; if (r.bal != null) has.bal = true; });
     // distance per record
     var rd = new Array(recs.length), last = 0, lastLat = null, lastLon = null, cum = 0;
     for (i = 0; i < recs.length; i++) {
@@ -27,7 +27,7 @@
     }
     if (!has.dist && !has.gps) throw new Error("This file has no distance or GPS, so it is not a run we can break down.");
     var t0 = recs[0].t, T = recs[recs.length - 1].t - t0, n = Math.floor(T) + 1;
-    var run = { n: n, t0: t0, has: has, t: new Float64Array(n), d: new Float64Array(n), alt: new Float64Array(n), hr: new Float64Array(n), cad: new Float64Array(n), lat: new Float64Array(n), lon: new Float64Array(n), resp: new Float64Array(n), vo: new Float64Array(n), gct: new Float64Array(n), vr: new Float64Array(n), sl: new Float64Array(n), mv: new Uint8Array(n), paused: new Uint8Array(n) };
+    var run = { n: n, t0: t0, has: has, t: new Float64Array(n), d: new Float64Array(n), alt: new Float64Array(n), hr: new Float64Array(n), cad: new Float64Array(n), lat: new Float64Array(n), lon: new Float64Array(n), resp: new Float64Array(n), vo: new Float64Array(n), gct: new Float64Array(n), vr: new Float64Array(n), sl: new Float64Array(n), bal: new Float64Array(n), mv: new Uint8Array(n), paused: new Uint8Array(n) };
     var p = 0;
     function nn(v, w, a, b) { return v == null ? NaNv : v; }
     for (i = 0; i < n; i++) {
@@ -41,7 +41,7 @@
       function lin(k) { var a = A[k], b = B[k]; if (a == null && b == null) return NaNv; if (a == null) return b; if (b == null) return a; return a + (b - a) * f; }
       run.alt[i] = lin("alt"); run.lat[i] = lin("lat"); run.lon[i] = lin("lon");
       run.hr[i] = nn(near.hr != null ? near.hr : (A.hr != null ? A.hr : B.hr)); run.cad[i] = nn(near.cad != null ? near.cad : A.cad);
-      run.vo[i] = nn(near.vo); run.resp[i] = nn(near.resp); run.gct[i] = nn(near.gct); run.vr[i] = nn(near.vr); run.sl[i] = nn(near.sl);
+      run.vo[i] = nn(near.vo); run.resp[i] = nn(near.resp); run.gct[i] = nn(near.gct); run.vr[i] = nn(near.vr); run.sl[i] = nn(near.sl); run.bal[i] = nn(near.bal);
       if (run.hr[i] === 0) run.hr[i] = NaNv;
     }
     // speed from distance over +-2 s; moving flag

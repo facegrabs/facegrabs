@@ -72,10 +72,11 @@
       r.gct = f[41] != null ? f[41] / 10 : null;           // ground contact time, ms
       r.vr = f[83] != null ? f[83] / 100 : null;           // vertical ratio, %
       r.sl = f[85] != null ? f[85] / 10 : null;            // step length, mm
+      r.bal = f[84] != null ? f[84] / 100 : null;          // left/right stance time balance, percent (stance_time_balance); absent on most files
       r.resp = f[108] != null ? f[108] / 100 : (f[99] != null ? f[99] : null);   // breaths per minute (newer watches)
       if (r.t != null) out.records.push(r);
     } else if (g === 18) {                   // session
-      var s = out.session; s.sport = f[5]; s.subSport = f[6]; s.start = f[2] != null ? f[2] + FIT_EPOCH : null; s.elapsed = f[7] != null ? f[7] / 1000 : null; s.timer = f[8] != null ? f[8] / 1000 : null;
+      var s = out.session; out.sessions.push({ start: f[2] != null ? f[2] + FIT_EPOCH : null, elapsed: f[7] != null ? f[7] / 1000 : null, sport: f[5], subSport: f[6] }); s.sport = f[5]; s.subSport = f[6]; s.start = f[2] != null ? f[2] + FIT_EPOCH : null; s.elapsed = f[7] != null ? f[7] / 1000 : null; s.timer = f[8] != null ? f[8] / 1000 : null;
       s.dist = f[9] != null ? f[9] / 100 : null; s.avgHr = f[16]; s.maxHr = f[17]; s.ascent = f[22]; s.descent = f[23]; s.avgCad = f[18] != null ? f[18] * 2 : null; s.calories = f[11];
     } else if (g === 19) {                   // lap
       out.laps.push({ start: f[2] != null ? f[2] + FIT_EPOCH : null, elapsed: f[7] != null ? f[7] / 1000 : null, dist: f[9] != null ? f[9] / 100 : null });
@@ -87,7 +88,7 @@
     } else if (g === 12 || g === 8) { /* zones target, hr zones: ignored */ }
   }
   function decodeFit(buf) {
-    var out = { records: [], session: {}, laps: [], sets: [], warnings: [], userMaxHr: null }, W = { out: out, warnings: out.warnings }, p = 0, n = 0;
+    var out = { records: [], session: {}, laps: [], sets: [], sessions: [], warnings: [], userMaxHr: null }, W = { out: out, warnings: out.warnings }, p = 0, n = 0;
     if (buf.byteLength < 14) throw new Error("This file is too small to be a FIT file.");
     while (p + 12 < buf.byteLength && n < 5) { p = decodeOne(buf, p, W); n++; }
     var sp = out.session.sport; out.sport = sp; out.subSport = out.session.subSport; out.startTime = out.session.start || (out.records[0] && out.records[0].t);

@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://facegrabs.com/img/brand-og.jpg">
 <meta name="twitter:image:alt" content="FaceGrabs Garmin watch faces">
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="style.css?v=56">
 <style>
 .suggest-form{max-width:560px;display:grid;gap:var(--sp-4)}
 .suggest-form label{display:block;font-weight:600;font-size:.9375rem;margin-bottom:6px}
@@ -62,11 +62,11 @@ src="https://www.facebook.com/tr?id=1648386177066470&ev=PageView&noscript=1"
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap"><a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="img/brand-mark.png 1x, img/brand-mark@2x.png 2x"><img src="img/brand-mark-steel.png" srcset="img/brand-mark-steel.png 1x, img/brand-mark-steel@2x.png 2x" alt="" width="72" height="26"></picture>FaceGrabs</a>
-<nav class="nav" aria-label="Main"><a href="/#faces">Faces</a><a href="how-we-build.html">How we build</a><a href="beta.html" aria-current="page">Beta Lab</a><a href="#help">Help</a></nav></div></header>
+<nav class="nav" aria-label="Main"><a href="/#faces">Faces</a><a href="how-we-build.html">How we build</a><a href="beta.html" aria-current="page">Beta Lab</a><a href="#help">Help</a></nav><details class="gs"><summary>Get started</summary><div class="gs-menu"><a href="tester-guide.html">Tester guide</a></div></details></div></header>
 <nav class="trail" aria-label="The faces in order"><ol><li class="f-steady"><a href="steady.html"><b>1</b>Steady</a></li><li class="f-output"><a href="output.html"><b>2</b>Output</a></li><li class="f-forged"><a href="forged.html"><b>3</b>FORGED</a></li><li class="f-slab"><a href="slab-pro.html"><b>4</b>Slab</a></li><li class="f-forged"><a href="dc3-face.html"><b>5</b>DC3</a></li><li class="f-peak"><a href="pea-k-performance.html"><b>6</b>Pea-k</a></li></ol></nav>
 <main id="main">
 <section class="page-head"><div class="wrap">
-<h1>Test our new watch face</h1><p class="tagline">Join the FaceGrabs Beta Lab. 100 founding spots, takes under a minute.</p></div></section>
+<h1>Test our new watch face</h1><p class="tagline">Join the FaceGrabs Beta Lab. 100 founding spots, takes under a minute.</p><div class="actions"><a class="btn primary" href="#join">Apply for a founding spot</a></div></div></section>
 <div class="wrap">
 <section class="section" id="join" style="border-top:0">
 <div style="margin:0 0 20px">
@@ -74,7 +74,7 @@ src="https://www.facebook.com/tr?id=1648386177066470&ev=PageView&noscript=1"
 <p><strong>Help us get there: join below, wear the new face and tell us what to fix.</strong></p>
 <p>We'd even prefer you set up a testing-only email account.</p>
 </div>
-<ul><li>Try the new face before everyone else</li><li>Tell us what works and what doesn&#39;t</li><li>Your ideas shape what ships</li></ul>
+<h2>Apply for a founding spot</h2><p>Two fields to apply: your email and your watch. The rest is optional.</p><ul><li>Try the new face before everyone else</li><li>Tell us what works and what doesn&#39;t</li><li>Your ideas shape what ships</li></ul>
 <p><strong>New tester? <a href="tester-guide.html">Start here.</a></strong></p>
 <form id="bf" class="suggest-form" novalidate>
 <div><label for="bf-mail">Your email</label><input id="bf-mail" type="email" autocomplete="off" maxlength="120" required></div>
@@ -93,7 +93,7 @@ src="https://www.facebook.com/tr?id=1648386177066470&ev=PageView&noscript=1"
 <div><label for="bf-why">What would you love your Garmin to do better? <span class="opt">(optional)</span></label><textarea id="bf-why" maxlength="500"></textarea></div>
 </details>
 <div class="hp" aria-hidden="true"><label>Leave this empty <input id="bf-hp" tabindex="-1" autocomplete="off"></label></div>
-<div class="row"><button class="btn primary" id="bf-go" type="submit">Join the Beta Lab</button><p class="suggest-note" id="bf-note" role="status" aria-live="polite"></p></div>
+<div class="row"><button class="btn primary" id="bf-go" type="submit">Send my application</button><p class="suggest-note" id="bf-note" role="status" aria-live="polite"></p></div>
 <p class="small">Testing now on Forerunner 970, 965, 570; fenix 8 and 9; Venu 3 and 4; epix Pro; D2 Mach 2; MARQ; Approach S72. Other watches are welcome for later.</p>
 <p class="small">See our <a href="privacy.html">privacy policy</a>. Leave any time by emailing <a href="mailto:hello@facegrabs.com">hello@facegrabs.com</a>.</p>
 </form>
@@ -173,13 +173,13 @@ go.disabled=false;}).catch(function(){say("Could not reach us just now. Please t
 </script>
 
 <footer class="site-footer"><div class="wrap"><div class="foot">
-<div><h2>Faces</h2><ul><li><a href="steady.html">Steady</a></li><li><a href="output.html">Output</a></li><li><a href="dc3-face.html">DC3</a></li><li><a href="pea-k-performance.html">Pea-k</a></li><li><a href="forged.html">FORGED</a></li><li><a href="slab-pro.html">Slab</a></li><li><a href="builder.html">Build your Slab</a></li><li><a href="steady.html#s-widget">Steady Widget</a></li><li><a href="output.html#s-widget">Output Readiness</a></li></ul></div>
-<div id="help"><h2>Help</h2><ul><li><a href="guides.html">All setup guides</a></li><li><a href="steady-guide.html">Steady guide</a></li><li><a href="output-guide.html">Output guide</a></li><li><a href="forged-guide.html">FORGED guide</a></li><li><a href="slab-pro-guide.html">Slab guide</a></li><li><a href="suggest.html">Suggest a feature</a></li><li><a href="report.html">Report a bug</a></li><li><a href="mailto:hello@facegrabs.com">hello@facegrabs.com</a></li></ul></div>
+<div><h2>Faces</h2><ul><li><a href="steady.html">Steady</a></li><li><a href="output.html">Output</a></li><li><a href="dc3-face.html">DC3</a></li><li><a href="pea-k-performance.html">Pea-k</a></li><li><a href="forged.html">FORGED</a></li><li><a href="slab-pro.html">Slab</a></li><li><a href="slab.html">Try Slab free</a></li><li><a href="builder.html">Build your Slab</a></li><li><a href="steady.html#s-widget">Steady Widget</a></li><li><a href="output.html#s-widget">Output Readiness</a></li></ul></div>
+<div id="help"><h2>Help</h2><ul><li><a href="guides.html">All setup guides</a></li><li><a href="tester-guide.html">Tester guide</a></li><li><a href="steady-guide.html">Steady guide</a></li><li><a href="output-guide.html">Output guide</a></li><li><a href="forged-guide.html">FORGED guide</a></li><li><a href="slab-pro-guide.html">Slab guide</a></li><li><a href="dc3-guide.html">DC3 guide</a></li><li><a href="pea-k-guide.html">Pea-k guide</a></li><li><a href="suggest.html">Suggest a feature</a></li><li><a href="report.html">Report a bug</a></li><li><a href="mailto:hello@facegrabs.com">hello@facegrabs.com</a></li></ul></div>
 <div><h2>FaceGrabs</h2><ul><li><a href="how-we-build.html">How we build</a></li><li><a href="testing.html">Testing results</a></li><li><a href="about.html">About</a></li><li><a href="beta.html">Beta Lab</a></li><li><a href="polls.html">Polls</a></li><li><a href="pea-k-performance.html#board">Message board</a></li><li><a href="in-development.html">In development</a></li><li><a href="press.html">Press</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
-<div><h2>Follow</h2><ul><li><a href="https://www.youtube.com/@facegrabs">YouTube</a></li><li><a href="https://www.facebook.com/profile.php?id=61596761464536">Facebook</a></li><li><a href="https://www.instagram.com/facegrabs/">Instagram</a></li></ul></div>
+<div><h2>Follow</h2><ul><li><a href="https://www.youtube.com/@facegrabs">YouTube</a></li><li><a href="https://www.facebook.com/profile.php?id=61596761464536">Facebook</a></li><li><a href="https://www.instagram.com/facegrabs/">Instagram</a></li><li><a href="expedition-logs.html">Expedition Logs</a></li></ul></div>
 </div>
 <p class="copy">&copy; 2026 FaceGrabs. Garmin and Connect IQ are trademarks of Garmin Ltd. This site is independent.</p>
 </div></footer>
-<script src="main.js?v=3"></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>

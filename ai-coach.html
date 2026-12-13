@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XR9DSMLQTR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-XR9DSMLQTR");</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c2c047e694ac45ce80e1ac590ab43938"}'></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Coach: what happened in your workout and what to do next | FaceGrabs</title>
+<meta name="description" content="How the FaceGrabs AI Coach reads a workout: what happened, why it matters and what to do next. It is in testing. See an example.">
+<link rel="canonical" href="https://facegrabs.com/ai-coach.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceGrabs">
+<meta property="og:title" content="AI Coach: what happened in your workout and what to do next | FaceGrabs">
+<meta property="og:description" content="How the FaceGrabs AI Coach reads a workout: what happened, why it matters and what to do next. It is in testing. See an example.">
+<meta property="og:url" content="https://facegrabs.com/ai-coach.html">
+<meta property="og:image" content="https://facegrabs.com/img/brand-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Coach: what happened in your workout and what to do next | FaceGrabs">
+<meta name="twitter:description" content="How the FaceGrabs AI Coach reads a workout: what happened, why it matters and what to do next. It is in testing. See an example.">
+<meta name="twitter:image" content="https://facegrabs.com/img/brand-og.jpg">
+<meta name="twitter:image:alt" content="FaceGrabs Garmin watch faces">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=55">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1648386177066470');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1648386177066470&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<style>
+.aic-marks{display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:var(--sp-5) 0 0;padding:0;list-style:none}
+.aic-marks li,.aic-four li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4) var(--sp-5)}
+.aic-four{display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding:0;margin:0;list-style:none}
+.aic-four b,.aic-marks b{display:block;margin-bottom:var(--sp-1)}
+.aic-four span,.aic-marks span{color:var(--muted)}
+.g{--m:#237043}.y{--m:#8a6100}.r{--m:#b3261e}
+@media (prefers-color-scheme:dark){.g{--m:#5fcf8f}.y{--m:#f2c14e}.r{--m:#ff8a80}}
+.aic-marks li,.aic-mark{border-left:6px solid var(--m)}
+.aic-marks b,.aic-mark b{color:var(--m)}
+.aic-demo{max-width:720px;background:var(--surface);border:2px dashed var(--line-strong);border-radius:var(--radius);padding:var(--sp-5);box-shadow:var(--shadow)}
+.aic-tag{display:inline-block;font-size:var(--fs-small);font-weight:700;border:1px solid var(--line-strong);border-radius:var(--pill);padding:2px 12px;margin:0 0 var(--sp-3)}
+.aic-row{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-2) 0 var(--sp-4)}
+.aic-row .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.aic-mark{padding:var(--sp-2) var(--sp-4);margin:0 0 var(--sp-4)}
+.aic-demo dt{font-weight:700;margin-top:var(--sp-3)}.aic-demo dd{margin:0}
+.aic-demo hr{border:0;border-top:1px solid var(--line);margin:var(--sp-5) 0}
+.aic-mem{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;margin:0 0 var(--sp-2)}
+.aic-mem input{flex:1 1 240px;min-width:0;min-height:44px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:0 var(--sp-3)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="img/brand-mark.png 1x, img/brand-mark@2x.png 2x"><img src="img/brand-mark-steel.png" srcset="img/brand-mark-steel.png 1x, img/brand-mark-steel@2x.png 2x" alt="" width="72" height="26"></picture>FaceGrabs</a>
+<nav class="nav" aria-label="Main"><a href="/#faces">Faces</a><a href="ai-coach.html" aria-current="page">AI Coach</a><a href="how-we-build.html">How we build</a><a href="beta.html">Beta Lab</a><a href="#help">Help</a></nav><details class="gs"><summary>Get started</summary><div class="gs-menu"><a href="tester-guide.html">Tester guide</a></div></details></div></header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+<h1>A coach that explains your workout.</h1><p class="tagline">Our AI coach is in testing and is not open to everyone. Here is the idea, with an example you can try.</p></div></section>
+<div class="wrap">
+<section class="section" aria-labelledby="c1" style="border-top:0"><h2 id="c1">What we are testing</h2>
+<ul class="aic-four"><li><b>What happened</b><span>Good or not, in plain words, from the workout numbers.</span></li>
+<li><b>What it affected</b><span>Why that moment mattered for the rest of the session.</span></li>
+<li><b>Repeat it or prevent it</b><span>One thing to do next time.</span></li>
+<li><b>What it feels like</b><span>So you can notice it without looking down.</span></li></ul></section>
+<section class="section" aria-labelledby="c2"><h2 id="c2">Green, yellow, red</h2><p class="prose">In the example, each mark has a color, an arrow and words, so you never rely on color alone.</p>
+<ul class="aic-marks">
+<li class="g"><b>&#10003; Green: on target</b><span>Hold what you are doing.</span></li>
+<li class="y"><b>&#8595; &#8593; Yellow: drifting</b><span>Down arrow means ease off. Up arrow means pick it up.</span></li>
+<li class="r"><b>&#8595; &#8593; Red: well off</b><span>Same arrows, stronger signal to change now.</span></li>
+</ul></section>
+<section class="section" aria-labelledby="c3"><h2 id="c3">Try the example</h2>
+<div class="aic-demo" id="demo">
+<p class="aic-tag">Example. Made-up workouts, not your data.</p>
+<div class="aic-row" role="group" aria-label="Pick an example workout">
+<button type="button" class="btn" data-s="good" aria-pressed="true">A good run</button><button type="button" class="btn" data-s="mid" aria-pressed="false">A drifting run</button><button type="button" class="btn" data-s="bad" aria-pressed="false">A tough run</button></div>
+<div aria-live="polite" id="aic-out">
+<div class="aic-mark g"><b>&#10003; Green: on target</b></div>
+<dl><dt>What happened</dt><dd>You kept an easy effort on the hill at 2.0 km, and the last 1.6 km was about 5% quicker.</dd>
+<dt>What it affected</dt><dd>The steady climb looks like it set up the finish.</dd>
+<dt>How to repeat it</dt><dd>Climb at the same effort next time.</dd>
+<dt>What it feels like</dt><dd>Usually you can still talk at the top.</dd></dl></div>
+<hr>
+<p id="aic-q"><strong>Did the climb feel easy to you?</strong></p>
+<div class="aic-row" role="group" aria-labelledby="aic-q" id="aic-ans"></div>
+<p id="aic-said" role="status">Pick an answer to see what the example coach would remember.</p>
+<p><strong>What the coach remembers</strong></p>
+<div id="aic-list"></div>
+<p><button type="button" class="btn" id="aic-reset">Start the example again</button></p>
+<noscript><p>Turn on JavaScript to try the other examples.</p></noscript>
+</div>
+<script>
+(function(){
+var S={good:["g","&#10003; Green: on target",["You kept an easy effort on the hill at 2.0 km, and the last 1.6 km was about 5% quicker.","The steady climb looks like it set up the finish.","Climb at the same effort next time.","Usually you can still talk at the top."],"How to repeat it","Did the climb feel easy to you?",["Yes, easy","About right","Harder than it looked"]],
+mid:["y","&#8595; Yellow: drifting, ease off",["Heart rate crept above your easy limit from 20:00 and stayed there.","The last part was harder work than an easy run is meant to be.","Ease off a little from about 18:00.","Usually you can talk in full sentences when you are back in range."],"How to prevent it","What was going on there?",["A hill","I was chasing pace","Warm day"]],
+bad:["r","&#8595; Red: well off, ease off",["You started fast, then slowed a lot over the last third.","The finish was slower than the start by a wide margin.","Hold the first 5 minutes back.","Usually the start feels almost too slow when it is right."],"How to prevent it","Why the fast start?",["Felt fresh","Running with others","Did not notice"]]};
+var cur="good",mem=[],out=document.getElementById("aic-out"),ans=document.getElementById("aic-ans"),said=document.getElementById("aic-said"),list=document.getElementById("aic-list"),q=document.getElementById("aic-q"),first=said.textContent;
+function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
+function show(){var s=S[cur],k=["What happened","What it affected",s[3],"What it feels like"];
+out.innerHTML='<div class="aic-mark '+s[0]+'"><b>'+s[1]+'</b></div><dl>'+k.map(function(n,i){return"<dt>"+n+"</dt><dd>"+s[2][i]+"</dd>"}).join("")+"</dl>";
+q.firstChild.textContent=s[4];ans.textContent="";said.textContent=first;
+s[5].forEach(function(a){var b=el("button",a);b.type="button";b.className="btn";b.setAttribute("aria-pressed","false");b.onclick=function(){
+[].forEach.call(ans.children,function(c){c.setAttribute("aria-pressed",c===b)});
+mem=mem.filter(function(m){return m.k!==cur});mem.push({k:cur,t:s[4]+" You said: "+a+"."});said.textContent="Saved in this example. You can correct or delete it below.";paint()};ans.appendChild(b)})}
+function paint(){list.textContent="";if(!mem.length){list.appendChild(el("p","Nothing yet."));return}
+mem.forEach(function(m){var r=el("div");r.className="aic-mem";var i=el("input");i.type="text";i.value=m.t;i.maxLength=200;i.setAttribute("aria-label","Correct this memory");i.oninput=function(){m.t=i.value};
+var d=el("button","Delete");d.type="button";d.className="btn";d.onclick=function(){mem.splice(mem.indexOf(m),1);said.textContent="Deleted from this example.";paint()};r.appendChild(i);r.appendChild(d);list.appendChild(r)})}
+[].forEach.call(document.querySelectorAll("#demo [data-s]"),function(b){b.onclick=function(){cur=b.getAttribute("data-s");[].forEach.call(document.querySelectorAll("#demo [data-s]"),function(c){c.setAttribute("aria-pressed",c===b)});show()}});
+document.getElementById("aic-reset").onclick=function(){mem=[];show();paint()};
+show();paint();
+})();
+</script></section>
+<section class="section" aria-labelledby="c4"><h2 id="c4">You stay in charge of what it remembers</h2><div class="prose"><p>The aim is a coach that learns how you like to hear advice. In the test version, the person testing it can:</p>
+<ul><li>See what the coach remembers.</li><li>Correct a memory in their own words, or delete it.</li><li>Edit its notes on how to coach them, or go back to an earlier version.</li><li>Delete everything, or turn the coach off.</li></ul>
+<p>To write a reply, the typed answer, coach notes and workout numbers (including heart rate summaries) are sent to the AI services we use. The coach is not medical advice. If something hurts or feels wrong, stop and talk to a qualified professional.</p></div></section>
+
+<section class="section" aria-labelledby="c6"><h2 id="c6">Where the coach card lives</h2><div class="prose"><p>It sits on the DC3 setup page, and only pages in the test show it. You can open the setup page to set up a DC3 face, but you will not see the coach there.</p>
+<p><a class="btn primary" href="https://facegrabs.com/dc3">Open the DC3 setup page</a></p></div></section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="foot">
+<div><h2>Faces</h2><ul><li><a href="steady.html">Steady</a></li><li><a href="output.html">Output</a></li><li><a href="dc3-face.html">DC3</a></li><li><a href="pea-k-performance.html">Pea-k</a></li><li><a href="forged.html">FORGED</a></li><li><a href="slab-pro.html">Slab</a></li><li><a href="builder.html">Build your Slab</a></li><li><a href="steady.html#s-widget">Steady Widget</a></li><li><a href="output.html#s-widget">Output Readiness</a></li></ul></div>
+<div id="help"><h2>Help</h2><ul><li><a href="guides.html">All setup guides</a></li><li><a href="tester-guide.html">Tester guide</a></li><li><a href="steady-guide.html">Steady guide</a></li><li><a href="output-guide.html">Output guide</a></li><li><a href="forged-guide.html">FORGED guide</a></li><li><a href="slab-pro-guide.html">Slab guide</a></li><li><a href="suggest.html">Suggest a feature</a></li><li><a href="report.html">Report a bug</a></li><li><a href="mailto:hello@facegrabs.com">hello@facegrabs.com</a></li></ul></div>
+<div><h2>FaceGrabs</h2><ul><li><a href="how-we-build.html">How we build</a></li><li><a href="testing.html">Testing results</a></li><li><a href="about.html">About</a></li><li><a href="beta.html">Beta Lab</a></li><li><a href="polls.html">Polls</a></li><li><a href="pea-k-performance.html#board">Message board</a></li><li><a href="in-development.html">In development</a></li><li><a href="press.html">Press</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+<div><h2>Follow</h2><ul><li><a href="https://www.youtube.com/@facegrabs">YouTube</a></li><li><a href="https://www.facebook.com/profile.php?id=61596761464536">Facebook</a></li><li><a href="https://www.instagram.com/facegrabs/">Instagram</a></li></ul></div>
+</div>
+<p class="copy">&copy; 2026 FaceGrabs. Garmin and Connect IQ are trademarks of Garmin Ltd. This site is independent.</p>
+</div></footer>
+<script src="main.js?v=5"></script>
+</body>
+</html>

@@ -388,3 +388,4 @@ p.price,.mini p.price{font-size:var(--fs-small);font-weight:650;color:var(--ink)
 .picker input{accent-color:var(--accent);width:18px;height:18px;flex:none}
 .picker-out{margin:0;min-height:1.65em}
 .beta-cta .prose{margin-bottom:0}
+@media (max-width:719px){.nav{flex-wrap:wrap;justify-content:space-between;gap:0;overflow-x:visible}.nav a{padding:0 6px;font-size:.875rem}}
